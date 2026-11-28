@@ -1,12 +1,9 @@
-# Duo Studio — Creative Web Experience
+# Duo Studio - Creative Web Experience
 
 ## Overview
 
-An animated creative agency website built with HTML, CSS, JavaScript, GSAP, and Locomotive Scroll, focused on fluid motion, immersive web interactions, and interactive storytelling.
-
-## Live Preview
-
-https://duo-studio.netlify.app/
+An animated creative agency website built with HTML, CSS, JavaScript, GSAP, and Locomotive Scroll, focused on fluid motion, 
+immersive web interactions, and interactive storytelling.
 
 ## Credits
 
