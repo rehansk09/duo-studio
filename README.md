@@ -6,7 +6,7 @@ An animated creative agency website built with HTML, CSS, JavaScript, GSAP, and 
 
 ## Live Preview
 
-[Explore the live website]((https://duo-studio.netlify.app/))
+https://duo-studio.netlify.app/
 
 ## Credits
 
