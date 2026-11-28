@@ -30,12 +30,15 @@ function init() {
   ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
 
   ScrollTrigger.refresh();
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  return locoScroll;
 }
 
-init();
+const locoScroll = init();
 
 document.querySelectorAll(".page3-part1").forEach(function (row) {
-  const items = row.querySelectorAll("img, video");
+  const items = row.querySelectorAll(".work-item");
   const entrance = gsap.timeline({
     scrollTrigger: {
       trigger: row,
@@ -95,6 +98,7 @@ let tl = gsap.timeline({
     start: "top top",
     end: "+=300",
     scrub: 3,
+    onScrubComplete: () => locoScroll.update(),
   },
 });
 

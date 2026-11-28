@@ -105,7 +105,7 @@ body {
 }
 
 .navbar img {
-  height: 25px;
+  height: 24px;
 }
 
 #nav-part1 {
@@ -125,7 +125,7 @@ body {
 #nav-part1 h4 {
   font-family: "Astroz", sans-serif;
   letter-spacing: 1.3px;
-  font-size: 1rem;
+  font-size: 15px;
   font-weight: 300;
   text-transform: uppercase;
   cursor: pointer;
@@ -145,7 +145,7 @@ body {
 }
 
 .page1 h1 {
-  font-size: 6.5vw;
+  font-size: 6.2vw;
   font-family: "PP Mori";
   font-weight: 600;
   margin-left: 6vw;
@@ -153,7 +153,7 @@ body {
 }
 
 .page1 h2 {
-  font-size: 6.5vw;
+  font-size: 6.2vw;
   font-family: "PP Mori";
   font-weight: 600;
   margin-left: 25vw;
@@ -178,7 +178,7 @@ body {
 .page2 h1 {
   font-family: "Astroz", sans-serif;
   font-weight: 300;
-  font-size: 5vw;
+  font-size: 4vw;
 }
 
 .page2-container {
@@ -213,7 +213,7 @@ body {
   width: 100%;
   border-radius: 50px;
   border: none;
-  padding: 4px 0;
+  padding: 5px 0;
   background-color: #ebdfff;
   color: #000;
   margin-top: 20px;
@@ -235,7 +235,7 @@ body {
 
 .page3 h1 {
   font-family: "PP Mori";
-  font-size: 5vw;
+  font-size: 4.1vw;
   font-weight: 800;
   color: #111;
   margin-left: 100px;
@@ -257,6 +257,23 @@ body {
   object-fit: cover;
 }
 
+.work-item {
+  position: relative;
+  min-width: 0;
+}
+
+.work-label {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 5px 9px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-family: "PP Mori", sans-serif;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
 .page3 .extra-project {
   padding: 130px 100px;
   display: flex;
@@ -266,9 +283,10 @@ body {
 
 .page3 .extra-project h2 {
   font-family: "PP Mori";
-  font-size: 2.9vw;
+  font-size: 2.3vw;
   font-weight: 900;
   color: #fff;
+  letter-spacing: 3px;
 }
 
 .page3 .extra-project .btn {
@@ -279,7 +297,7 @@ body {
   margin-right: 150px;
   background-color: #d95af076;
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .page4 {
@@ -337,19 +355,20 @@ body {
 }
 
 .page5 {
-  min-height: 100vh;
   width: 100%;
   position: relative;
-  padding: 120px 100px;
+  padding: 120px 100px 30px;
   color: #dadada;
 }
 
 .page5 h2 {
-  font-size: 4vw;
+  font-size: 3.5vw;
   font-family: "PP Mori";
   font-weight: 600;
   margin-bottom: 50px;
   color: #fff;
+  letter-spacing: 1.2px;
+  word-spacing: 5px;
 }
 
 .page5 h2 span {
@@ -379,7 +398,87 @@ body {
 }
 
 footer {
-  height: 90vh;
+  min-height: 100vh;
   width: 100%;
-  padding: 120px 100px;
+  padding: 120px 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+footer img {
+  width: min(300px, 100%);
+  height: auto;
+  filter: contrast(2);
+  mix-blend-mode: screen;
+}
+
+footer h2 {
+  font-size: 3rem;
+}
+
+footer p {
+  margin-top: 24px;
+  font-family: "Astroz", sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.email-marquee {
+  margin-top: 150px;
+  width: 100vw;
+  overflow: hidden;
+  background: #dc1e26;
+  color: #000;
+}
+
+.footer-details {
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding: 18px 24px;
+  font-family: "PP Mori", sans-serif;
+}
+
+.footer-details-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.footer-details h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.email-track {
+  display: flex;
+  width: max-content;
+  animation: email-scroll 10s linear infinite;
+}
+
+.email-group {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+  white-space: nowrap;
+  font-family: "PP Mori", sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 7rem);
+  line-height: 1.2;
+}
+
+@keyframes email-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-16.666667%);
+  }
 }
