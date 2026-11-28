@@ -10,4 +10,4 @@ https://duo-studio.netlify.app/
 
 ## Credits
 
-Inspired by [Duo Studio](https://duo-studio.co/). Built for educational purposes.
+Inspired by [Duo Studio](https://duo-studio.co/). Recreated to explore creative frontend development.
