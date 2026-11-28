@@ -1,11 +1,11 @@
 @font-face {
   font-family: "Astroz";
-  src: url("./assets/astroz-trial.ttf") format("truetype");
+  src: url("./assets/fonts/astroz-trial.ttf") format("truetype");
 }
 
 @font-face {
   font-family: "PP Mori";
-  src: url("./assets/ppmori-extralight.otf") format("opentype");
+  src: url("./assets/fonts/ppmori-extralight.otf") format("opentype");
 }
 
 * {
@@ -20,12 +20,63 @@ body {
   height: 100%;
 }
 
+.overlay {
+  height: 100vh;
+  width: 100vw;
+  top: 0;
+  position: fixed;
+  background-color: #ebdfff;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.is-visible {
+  opacity: 1;
+}
+
+.overlay-marquee {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  overflow: hidden;
+  transform: translateY(-50%);
+  color: #0f0d0f;
+  font-family: "PP Mori", sans-serif;
+  font-weight: 600;
+  font-size: 5.9rem;
+  line-height: 1;
+}
+
+.overlay-track {
+  display: flex;
+  width: max-content;
+  animation: overlay-scroll 30s linear infinite;
+}
+
+.overlay-track span {
+  white-space: nowrap;
+}
+
+@keyframes overlay-scroll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 #cursor {
   height: 20px;
   width: 20px;
   position: fixed;
   border-radius: 50%;
   background-color: #ebdfff;
+  transition: backgroundImage ease 0.2s;
+  background-position: center;
+  background-size: cover;
   z-index: 999;
   mix-blend-mode: difference;
   pointer-events: none;
@@ -38,6 +89,7 @@ body {
 .page1 {
   min-height: 100vh;
   width: 100%;
+  padding-top: 12vw;
 }
 
 .navbar {
@@ -47,6 +99,9 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0px 30px;
+  position: fixed;
+  mix-blend-mode: difference;
+  z-index: 102;
 }
 
 .navbar img {
@@ -85,17 +140,20 @@ body {
   width: fit-content;
 }
 
+.hero-text span {
+  display: inline-block;
+}
+
 .page1 h1 {
-  font-size: 7vw;
+  font-size: 6.5vw;
   font-family: "PP Mori";
   font-weight: 600;
-  margin-top: 10vw;
   margin-left: 6vw;
   color: white;
 }
 
 .page1 h2 {
-  font-size: 7vw;
+  font-size: 6.5vw;
   font-family: "PP Mori";
   font-weight: 600;
   margin-left: 25vw;
@@ -184,25 +242,19 @@ body {
 }
 
 .page3-part1 {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 50px;
   padding: 0px 100px;
   gap: 100px;
 }
 
-.page3-part1 img {
-  height: 400px;
-  margin-top: 160px;
-}
-
+.page3-part1 img,
 .page3-part1 video {
-  height: 550px;
-}
-
-.page3-part1 .video1 {
-  margin-top: 100px;
-  height: 500px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .page3 .extra-project {
@@ -288,4 +340,46 @@ body {
   min-height: 100vh;
   width: 100%;
   position: relative;
+  padding: 120px 100px;
+  color: #dadada;
+}
+
+.page5 h2 {
+  font-size: 4vw;
+  font-family: "PP Mori";
+  font-weight: 600;
+  margin-bottom: 50px;
+  color: #fff;
+}
+
+.page5 h2 span {
+  color: #ebdfff;
+}
+
+.page5 .box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) 80px;
+  column-gap: 20px;
+  align-items: center;
+  height: 100px;
+  padding: 0px 20px;
+  border-top: 1.5px solid #ddd;
+}
+
+.box:nth-last-child(1) {
+  border-bottom: 1.5px solid #ddd;
+}
+
+.box .cities {
+  color: #dadada;
+}
+
+.page5 .box > :last-child {
+  text-align: right;
+}
+
+footer {
+  height: 90vh;
+  width: 100%;
+  padding: 120px 100px;
 }

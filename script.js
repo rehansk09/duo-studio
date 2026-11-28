@@ -34,11 +34,27 @@ function init() {
 
 init();
 
+document.querySelectorAll(".page3-part1").forEach(function (row) {
+  const items = row.querySelectorAll("img, video");
+  const entrance = gsap.timeline({
+    scrollTrigger: {
+      trigger: row,
+      scroller: "#main",
+      start: "top 75%",
+      end: "top 30%",
+      scrub: 1.2,
+    },
+  });
+
+  entrance.from(items[0], { xPercent: -50, opacity: 0, ease: "none" }, 0);
+  entrance.from(items[1], { xPercent: 50, opacity: 0, ease: "none" }, 0);
+});
+
 let cursor = document.querySelector("#cursor");
 let main = document.querySelector("#main");
 let videos = document.querySelectorAll("video");
 
-main.addEventListener("mousemove", function (dets) {
+document.addEventListener("mousemove", function (dets) {
   gsap.to(cursor, {
     x: dets.clientX,
     y: dets.clientY,
@@ -74,10 +90,10 @@ videos.forEach(function (video) {
 
 let tl = gsap.timeline({
   scrollTrigger: {
-    trigger: ".page1 h1",
+    trigger: ".page1",
     scroller: "#main",
-    start: "top 27%",
-    end: "top 0",
+    start: "top top",
+    end: "+=300",
     scrub: 3,
   },
 });
@@ -124,7 +140,7 @@ tl2.to("#main", {
 
 let heroTextTl = gsap.timeline({ delay: 0.3 });
 
-heroTextTl.from(".page1 h1", {
+heroTextTl.from(".page1 h1 span", {
   opacity: 0,
   x: "-100",
   duration: 2.2,
@@ -132,7 +148,7 @@ heroTextTl.from(".page1 h1", {
 });
 
 heroTextTl.from(
-  ".page1 h2",
+  ".page1 h2 span",
   {
     opacity: 0,
     x: "100",
@@ -154,4 +170,39 @@ let tl3 = gsap.timeline({
 
 tl3.to("#main", {
   backgroundColor: "#0f0d0f",
+});
+
+const boxes = document.querySelectorAll(".box");
+boxes.forEach((elem) => {
+  elem.addEventListener("mouseenter", () => {
+    let attr = elem.getAttribute("data-image");
+    cursor.style.height = "240px";
+    cursor.style.width = "340px";
+    cursor.style.borderRadius = "0";
+    cursor.style.backgroundImage = `url(${attr})`;
+  });
+  elem.addEventListener("mouseleave", () => {
+    cursor.style.height = "20px";
+    cursor.style.width = "20px";
+    cursor.style.borderRadius = "50%";
+    cursor.style.backgroundImage = "none";
+  });
+});
+
+let item = document.querySelectorAll("#nav-part1 h4:not(:first-child)");
+let overlay = document.querySelector(".overlay");
+let overlayTexts = overlay.querySelectorAll(".overlay-track span");
+
+item.forEach((elem) => {
+  elem.addEventListener("mouseenter", () => {
+    overlayTexts.forEach((text) => {
+      text.textContent = (
+        elem.textContent.trim() + "\u00a0\u00a0\u00a0"
+      ).repeat(8);
+    });
+    overlay.classList.add("is-visible");
+  });
+  elem.addEventListener("mouseleave", () => {
+    overlay.classList.remove("is-visible");
+  });
 });
